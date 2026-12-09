@@ -795,7 +795,7 @@
   },
   "scripts": {
     "typecheck": "effect-tsgo tsrs --noEmit",
-    "test": "vp test run"
+    "test": "vp test run --exclude src/state/wireEfficiency.test.ts && T3_NO_TEST_SELECTION=1 vp test run src/state/wireEfficiency.test.ts"
   },
   "dependencies": {
     "@pierre/diffs": "catalog:",

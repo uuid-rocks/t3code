@@ -153,7 +153,7 @@ export function cachedTestTasks(
       const cached = !uncached.includes(group[0]!);
       tasks[`test-cache:${key}`] = {
         dependsOn: [runTask],
-        command: `${cached ? `${includeMarker}=1 ` : ""}${command} ${group.map((file) => `'${NodePath.relative(directory, NodePath.join(root, file)).replaceAll("'", "'\"'\"'")}'`).join(" ")}`,
+        command: `${cached ? `${includeMarker}=1 ` : "T3_NO_TEST_SELECTION=1 "}${command} ${group.map((file) => `'${NodePath.relative(directory, NodePath.join(root, file)).replaceAll("'", "'\"'\"'")}'`).join(" ")}`,
         ...(directory === root ? {} : { cwd: NodePath.relative(root, directory) }),
         cache: cached
           ? {

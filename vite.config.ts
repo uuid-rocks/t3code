@@ -115,7 +115,9 @@ const taskCacheConfig = {
 };
 
 export default defineConfig({
-  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
+  // Benchmark tests write measurements CI requires, so their processes run without test selection.
+  plugins:
+    process.env.T3_NO_TEST_SELECTION === "1" ? [] : [blacksmith({ cacheKey: "r08-speed-p" })],
   run: {
     cache: taskCacheConfig,
     tasks: {
