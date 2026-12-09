@@ -415,7 +415,7 @@ export default defineConfig(({ command, mode }) => {
     },
     assetsInclude: ["**/*.wasm"],
     plugins: [
-      blacksmith({ cacheKey: "r08-speed-p" }),
+      blacksmith({ cacheKey: "r08b-ship-r5" }),
       bootstrapTitlePlugin(),
       devCompressionPlugin(),
       desktopFrontendPlugin(),
