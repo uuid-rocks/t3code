@@ -1,0 +1,21 @@
+# bsv r08b gaps: one probe job per push to a bsv/r08b-gaps-i* branch; bsv-gaps/case.sh on the branch names the case.
+name: BSV Probe
+on:
+  push:
+    branches: ["bsv/r08b-gaps-i*"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    timeout-minutes: 20
+    env:
+      BSV_GAPS_ENV: ok
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter @t3tools/provider-core...
+          save-pnpm-store: "false"
+      - name: Probe
+        run: bash bsv-gaps/run.sh

@@ -4,6 +4,7 @@ import * as NodeURL from "node:url";
 import { remoteCacheUrl } from "./infra/task-cache/src/remoteCache.ts";
 import { cachedTestInclude, cachedTestTasks } from "./scripts/lib/cached-tests.ts";
 import { cliTestFiles } from "./scripts/lib/cli-test-files.ts";
+import { testSelectionPlugins } from "./vitest-selection.ts";
 
 const TEST_EXCLUDE = [
   "**/.repos/**",
@@ -114,6 +115,7 @@ const taskCacheConfig = {
 };
 
 export default defineConfig({
+  plugins: testSelectionPlugins(),
   run: {
     cache: taskCacheConfig,
     tasks: {
