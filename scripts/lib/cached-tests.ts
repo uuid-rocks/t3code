@@ -166,7 +166,15 @@ export function cachedTestTasks(
               output: [],
               // Vite+ withholds GITHUB_* from cached tasks; Vitest needs these for CI annotations
               // and the job summary.
-              untrackedEnv: ["GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY"],
+              untrackedEnv: [
+                "GITHUB_ACTIONS",
+                "GITHUB_STEP_SUMMARY",
+                "BLACKSMITH_TEST_RECORDS_URL",
+                "BLACKSMITH_VM_TOKEN",
+                "BLACKSMITH_JOB_ADOPTION_REPORTER_PORT",
+                "BLACKSMITH_KERNEL_CMDLINE",
+                "GITHUB_REPOSITORY",
+              ],
             }
           : false,
       };
