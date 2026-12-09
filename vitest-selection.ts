@@ -77,6 +77,7 @@ function selectionCounter(mode: string): Plugin {
   };
 }
 
+// bsv r08 issues: PR-ref save probe.
 // BSV_MODE picks how @useblacksmith/vitest runs; see bsv/README-experiment.md.
 // The root config's plugins reach apps/server and the packages that borrow it
 // through --config, so only configs that do not extend it add these.
