@@ -3,7 +3,7 @@ import { defineConfig } from "vite-plus";
 import blacksmith from "@useblacksmith/vitest";
 
 export default defineConfig({
-  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
+  plugins: [blacksmith({ cacheKey: "r08-speed-r4" })],
   run: {
     tasks: {
       // A local tsbuildinfo is leftover build state, not a typecheck input.
