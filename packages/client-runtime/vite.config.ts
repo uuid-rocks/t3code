@@ -4,7 +4,7 @@ import blacksmith from "@useblacksmith/vitest";
 
 export default defineConfig({
   plugins:
-    process.env.T3_NO_TEST_SELECTION === "1" ? [] : [blacksmith({ cacheKey: "r08-speed-p" })],
+    process.env.T3_NO_TEST_SELECTION === "1" ? [] : [blacksmith({ cacheKey: "r08b-ship-r1" })],
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
