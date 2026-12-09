@@ -115,7 +115,7 @@ const taskCacheConfig = {
 };
 
 export default defineConfig({
-  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
+  plugins: [blacksmith({ cacheKey: "r08-speed-cold2c" })],
   run: {
     cache: taskCacheConfig,
     tasks: {
