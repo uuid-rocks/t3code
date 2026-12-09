@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - bsv/r08b-ship-base-*
 
 permissions:
   contents: read
