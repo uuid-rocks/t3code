@@ -13,7 +13,7 @@ concurrency:
 env:
   BSV_MODE: select
   BSV_CACHE_KEY: r08-issues
-  BSV_R08_ENV: ok
+  BSV_R08_ENV: bad
 jobs:
   probe:
     runs-on: blacksmith-4vcpu-ubuntu-2404
