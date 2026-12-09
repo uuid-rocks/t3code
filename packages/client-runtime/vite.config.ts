@@ -3,7 +3,7 @@ import { defineConfig } from "vite-plus";
 import blacksmith from "@useblacksmith/vitest";
 
 export default defineConfig({
-  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
+  plugins: [blacksmith({ cacheKey: "r08-speed-lag" })],
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
