@@ -1,6 +1,7 @@
 import * as NodeModule from "node:module";
 import * as NodeURL from "node:url";
 import { defineConfig, normalizePath } from "vite-plus";
+import blacksmithExport from "@useblacksmith/vitest";
 import "vite-plus/test/config";
 
 const reactTests = [
@@ -70,7 +71,14 @@ const babel: {
 const babelConfig = require("./babel.config.js")({ cache: () => {} });
 const testPlatform = process.env.T3_MOBILE_TEST_PLATFORM === "android" ? "android" : "ios";
 
+// apps/mobile is CommonJS: its bundled config wraps the ESM-only plugin's namespace once more.
+const blacksmith: typeof blacksmithExport =
+  typeof blacksmithExport === "function"
+    ? blacksmithExport
+    : (blacksmithExport as unknown as { default: typeof blacksmithExport }).default;
+
 export default defineConfig({
+  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
   resolve: {
     // gt-react-native loads react-native; its testing entry does not, and renders English with no provider.
     alias: [{ find: /^gt-react-native$/, replacement: "gt-react-native/testing" }],
