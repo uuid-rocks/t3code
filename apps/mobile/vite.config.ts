@@ -78,7 +78,7 @@ const blacksmith: typeof blacksmithExport =
     : (blacksmithExport as unknown as { default: typeof blacksmithExport }).default;
 
 export default defineConfig({
-  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
+  plugins: [blacksmith({ cacheKey: "r08-speed-coldk" })],
   resolve: {
     // gt-react-native loads react-native; its testing entry does not, and renders English with no provider.
     alias: [{ find: /^gt-react-native$/, replacement: "gt-react-native/testing" }],
