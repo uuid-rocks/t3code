@@ -473,6 +473,9 @@ importers:
       '@types/node':
         specifier: 24.12.4
         version: 24.12.4
+      '@useblacksmith/vitest':
+        specifier: 0.8.4
+        version: 0.8.4(vitest@5.1.2)
       knip:
         specifier: 6.53.0
         version: 6.53.0(patch_hash=a9a009edfd3012c3b03d723c66f16009a24835d9558fafdcd8d0817b97e224a7)(@clack/prompts@1.9.0)
@@ -8487,6 +8490,11 @@ packages:
 
   '@upsetjs/venn.js@2.0.0':
     resolution: {integrity: sha512-WbBhLrooyePuQ1VZxrJjtLvTc4NVfpOyKx0sKqioq9bX1C1m7Jgykkn8gLrtwumBioXIqam8DLxp88Adbue6Hw==}
+
+  '@useblacksmith/vitest@0.8.4':
+    resolution: {integrity: sha512-Xgsf5871+fziaXUA1TFJTP3qCsh4S2QZBxWrIuHPl5ja5pIyrFZb2z/w579f3Z1EStp1/6lCgp8/EvstETESCA==}
+    peerDependencies:
+      vitest: '>=4.1.1'
 
   '@vercel/analytics@2.0.1':
     resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
@@ -20056,6 +20064,13 @@ snapshots:
     optionalDependencies:
       d3-selection: 3.0.1
       d3-transition: 3.0.2(d3-selection@3.0.1)
+
+  '@useblacksmith/vitest@0.8.4(vitest@5.1.2)':
+    dependencies:
+      magic-string: 1.4.5
+      oxc-parser: 0.159.0
+      picomatch: 4.0.7
+      vitest: 5.1.2(@types/node@24.12.4)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.4)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(terser@5.48.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.0))(jsdom@30.1.0(@noble/hashes@1.8.0))
 
   '@vercel/analytics@2.0.1(react@19.3.0)':
     optionalDependencies:

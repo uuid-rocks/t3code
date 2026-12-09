@@ -3,6 +3,7 @@ import * as NodeOS from "node:os";
 
 import type { DesktopBridge } from "@t3tools/contracts";
 import { defaultInclude, defineConfig } from "vite-plus";
+import blacksmith from "@useblacksmith/vitest";
 import { Rolldown } from "vite-plus/pack";
 
 import { isDesktopRuntimeExternalDependency } from "../../scripts/lib/desktop-external-packages.ts";
@@ -201,6 +202,7 @@ export default defineConfig({
       entry: ["src/mac-permission-preload.ts"],
     },
   ],
+  plugins: [blacksmith({ cacheKey: "r08-speed-p" })],
   test: {
     // The Windows lane runs workspace suites concurrently; filesystem-heavy
     // desktop integration tests can exceed Vitest's 5 second default there.
