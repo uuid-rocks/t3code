@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - bsv/r08-speed-base-*
 
 permissions:
   contents: read
