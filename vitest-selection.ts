@@ -94,13 +94,13 @@ export function testSelectionPlugins(): Plugin[] {
     case "select":
       // BSV_DEPS: JSON for the plugin's `dependencies` option (bsv harness).
       return [
-        blacksmith({ cacheKey: "r07-issues-r6", dependencies: process.env.BSV_DEPS ? JSON.parse(process.env.BSV_DEPS) : {} }),
+        blacksmith({ cacheKey: "r08-issues-r6", dependencies: process.env.BSV_DEPS ? JSON.parse(process.env.BSV_DEPS) : {} }),
         ...counter,
       ];
     case "all":
       return [
         blacksmith({
-          cacheKey: "r07-issues-r6",
+          cacheKey: "r08-issues-r6",
           runAllTests: true,
           dependencies: process.env.BSV_DEPS ? JSON.parse(process.env.BSV_DEPS) : {},
         }),
