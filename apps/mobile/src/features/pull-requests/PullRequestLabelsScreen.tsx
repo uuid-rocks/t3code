@@ -8,7 +8,6 @@ import {
   emptySelection,
   isSelected,
   changeBatches,
-  matchingPullRequestLabels,
   selectionChanges,
   toggleSelection,
 } from "@t3tools/client-runtime/pull-request-selection";
@@ -62,9 +61,11 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
   const setLabels = useAtomCommand(composerPullRequests.setLabels, { reportFailure: false });
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState(emptySelection<PullRequestLabelCandidate>);
-  const searching = query.trim().length > 0;
+  const needle = query.trim().toLowerCase();
   // Host order, not applied-first: re-sorting on toggle would move the row out from under a tap.
-  const candidates = matchingPullRequestLabels(result.data?.candidates ?? [], query);
+  const candidates = (result.data?.candidates ?? []).filter((candidate) =>
+    `${candidate.name} ${candidate.description ?? ""}`.toLowerCase().includes(needle),
+  );
   const latest = result.data?.candidates;
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- picks are sent when the sheet leaves the navigation stack, however it is dismissed
   useEffect(
@@ -159,13 +160,13 @@ export function PullRequestLabelsScreen({ route }: StaticScreenProps<PullRequest
                   title={
                     result.error
                       ? gt`Couldn't load labels`
-                      : searching
+                      : needle
                         ? gt`No matching labels`
                         : gt`This repository has no labels`
                   }
                   detail={
                     result.error ??
-                    (searching
+                    (needle
                       ? gt`Try another name.`
                       : gt`Create labels on the provider to use them here.`)
                   }
