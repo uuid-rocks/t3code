@@ -80,7 +80,7 @@ function selectionCounter(mode: string): Plugin {
 // BSV_MODE picks how @useblacksmith/vitest runs; see bsv/README-experiment.md.
 // The root config's plugins reach apps/server and the packages that borrow it
 // through --config, so only configs that do not extend it add these.
-const BSV_CACHE_KEY = process.env.BSV_CACHE_KEY || "r07-issues";
+const BSV_CACHE_KEY = process.env.BSV_CACHE_KEY || "r08-issues";
 
 export function testSelectionPlugins(): Plugin[] {
   const mode = process.env.BSV_MODE || "off";
